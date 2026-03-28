@@ -20,7 +20,9 @@ repositories {
 
 dependencies {
     compileOnly(gradleApi())
-    implementation("org.eclipse.jgit:org.eclipse.jgit:5.9.0.202009080501-r")
+    val jgitVersion = "6.10.1.202505221210-r"
+    implementation("org.eclipse.jgit:org.eclipse.jgit:$jgitVersion")
+    implementation("org.eclipse.jgit:org.eclipse.jgit.ssh.jsch:$jgitVersion")
     implementation("com.jcraft:jsch:0.1.55")
 
     val kotestVersion = "5.8.0"
@@ -78,9 +80,8 @@ versioner {
 }
 
 java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(8)
-    }
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
 }
 
 tasks.withType<KotlinCompile> {

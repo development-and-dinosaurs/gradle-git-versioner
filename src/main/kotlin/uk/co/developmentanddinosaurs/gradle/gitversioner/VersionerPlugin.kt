@@ -11,7 +11,6 @@ import uk.co.developmentanddinosaurs.gradle.gitversioner.core.tag.GitTagger
 import uk.co.developmentanddinosaurs.gradle.gitversioner.core.version.Versioner
 import uk.co.developmentanddinosaurs.gradle.gitversioner.tasks.PrintVersionTask
 import uk.co.developmentanddinosaurs.gradle.gitversioner.tasks.TagVersionTask
-import java.io.File
 
 /**
  * A custom Gradle plugin that adds tasks related to semantic versioning via Git.
@@ -23,10 +22,10 @@ class VersionerPlugin : Plugin<Project> {
      * @param project the project to apply the plugin to
      */
     override fun apply(project: Project) {
-        val gitFolder = File("${project.rootDir}/.git")
-        val versioner = Versioner(gitFolder)
+        val gitWorkTree = project.rootDir
+        val versioner = Versioner(gitWorkTree)
         val extension = project.extensions.create<VersionerExtension>("versioner", project, versioner)
-        val gitTagger = GitTagger(gitFolder, TaggerExtensionConfig(extension))
+        val gitTagger = GitTagger(gitWorkTree, TaggerExtensionConfig(extension))
         val printVersionTask = project.tasks.register<PrintVersionTask>("printVersion")
         val tagVersionTask = project.tasks.register<TagVersionTask>("tagVersion", gitTagger)
         project.afterEvaluate {
